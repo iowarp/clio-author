@@ -19,8 +19,8 @@
 AUTHOR is a standalone, pure-Python multi-agent harness for the scientific-paper lifecycle. It turns
 a paper — an arXiv link, a PDF, or just a title — into clean Markdown, then puts specialized AI agents
 to work: answering questions, verifying citations, reviewing, planning, drafting, illustrating, and
-exporting. It runs on its own, and a larger agent — Clio Coder, Claude Code, Codex, or any Python
-host — can drive it as a **subagent**.
+exporting. It runs on its own, and a larger agent such as Claude Code, Codex, or any Python
+host can drive it as a **subagent**.
 
 Think of it as a research collaborator that never sleeps. Hand it your idea and results, and it
 plans, drafts, and self-reviews a paper. Hand it someone else's PDF, and it gives you the kind of
@@ -38,7 +38,7 @@ phase of the work you're in.**
 - **Citations that are real** — a 4-backend scholarly cascade (Semantic Scholar / OpenAlex / Crossref / arXiv); never fabricated
 - **A content knowledge graph** of a paper's claims/methods/datasets/results (6-stage pipeline)
 - **Runs offline out of the box** (built-in echo model); add Claude / Codex / Ollama for real output
-- **Callable from any host** — in-process subagent, CLI, MCP, A2A, a Claude Code plugin, or a Clio Coder skill; imports nothing from the host
+- **Callable from any host** — in-process subagent, CLI, MCP, A2A, or a Claude Code plugin; imports nothing from the host
 
 > Requires **Python ≥ 3.12** · BSD-3-Clause. Why one package instead of a dozen tools? →
 > [`docs/MOTIVATION.md`](docs/MOTIVATION.md).
@@ -226,49 +226,19 @@ automatically. Never paste keys into commands, issues, or commits. See
 
 ---
 
-## Invoke it from a host — Clio Coder · Claude Code · Codex
+## Invoke it from a host — Claude Code · Codex
 
 AUTHOR is meant to be **driven by a host agent**. Pick by host; full setup for each is in
 **[`integration/README.md`](integration/README.md)**.
 
 | Host                    | Wire it in with                                                          | Entry point                                                          |
 | ----------------------- | ------------------------------------------------------------------------ | -------------------------------------------------------------------- |
-| **Clio Coder**    | a**skill** (smallest unit), or the full extension + `author` agent | `integration/clio-coder/`                                        |
 | **Claude Code**   | a**plugin** (bundles the MCP server + an `author` subagent)      | `integration/claude-plugin/`                                       |
 | **Codex**         | an**MCP server** in `~/.codex/config.toml`                       | `codex mcp add clio_author -- clio-author-mcp`                     |
 | any Python host         | **in-process subagent**                                            | `ClioAuthorSubagent`                                               |
 | any agent               | **A2A** (Agent Card + `message/send`; one skill per tool + role) | `clio-author-a2a`                                                  |
 | any MCP host            | **MCP** (stdio or HTTP)                                            | `clio-author-mcp`                                                  |
 | any language            | **CLI / subprocess** (JSON on stdout)                              | the`clio-author` console script                                    |
-
-### Clio Coder — as a skill
-
-Clio Coder has **no MCP client**, so it drives the CLI directly. One command makes every Clio
-Coder session on your machine able to use AUTHOR:
-
-```bash
-uv tool install 'clio-author[pdf,scholar,viz]'      # puts `clio-author` on PATH
-clio-coder skills install \
-  https://github.com/iowarp/clio-author/tree/main/integration/clio-coder/skills/clio-author \
-  --user
-```
-
-Then, in any repository:
-
-```text
-/skill clio-author verify the citation "Attention Is All You Need"
-```
-
-For the full wiring — an `author` agent you can `/run`, an `/author-demo` prompt, and the demo
-acts as declared `verify` checks — install the extension instead:
-
-```bash
-clio-coder extensions install integration/clio-coder --project
-clio-coder extensions enable clio-author --project
-mkdir -p .clio-coder/agents && cp integration/clio-coder/agents/author.md .clio-coder/agents/
-```
-
-See [`integration/clio-coder/`](integration/clio-coder/README.md).
 
 ### Any Python host — as a subagent (in-process)
 
@@ -391,7 +361,7 @@ uv run python scripts/benchmark_grounding.py     # see eval/grounding/ for cases
 - **Action & payload reference (library use)** → [`docs/USAGE.md`](docs/USAGE.md)
 - **Why AUTHOR — motivation, the gap, capability matrix** → [`docs/MOTIVATION.md`](docs/MOTIVATION.md)
 - **API keys & local env handling** → [`docs/SECURITY.md`](docs/SECURITY.md)
-- **Host wiring — Clio Coder, Claude Code, Codex, MCP, A2A** → [`integration/README.md`](integration/README.md)
+- **Host wiring — Claude Code, Codex, MCP, A2A** → [`integration/README.md`](integration/README.md)
 - **Design & architecture** → [`artifact/notes/DESIGN.md`](artifact/notes/DESIGN.md)
 - **Working in this repo (for agents/contributors)** → [`AGENTS.md`](AGENTS.md) · **Changes** → [`CHANGELOG.md`](CHANGELOG.md)
 

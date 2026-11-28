@@ -6,6 +6,14 @@ All notable changes to clio-author are documented here. The format is based on
 
 ## [Unreleased]
 
+### Removed
+- **Clio Coder integration.** Clio Coder is archived, so `integration/clio-coder/` (skill,
+  extension, `/author-demo` prompt, `author` agent recipe, reference verifiers), the tracked
+  `.clio-coder/` agent recipe and verifier catalog, and their `.gitignore` rules are gone. The
+  README, `integration/README.md`, `docs/LIFECYCLE.md`, and `docs/USAGE.md` no longer describe
+  it as a host. Claude Code, Codex, MCP, A2A, the in-process subagent, and the CLI are
+  unchanged.
+
 ### Added
 - **`--force` / `overwrite`: opt-in overwriting for `out_dir` artifacts.** `SafeFiles.write_new`
   gained an `overwrite` flag (`O_EXCL` → `O_TRUNC`); the symlink refusal is **not** relaxed, so an
